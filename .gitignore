@@ -11,3 +11,7 @@ data/raw/exercise.csv
 data/raw/calories.csv
 data/processed/merged.csv
 /gym_members_exercise_tracking.csv
+
+# Video build output (too big for the repo)
+video/*.mp4
+video/build/

@@ -31,8 +31,8 @@ All numbers are taken from `merge_report.md`, `results.md`, `ablation.md` and `c
 
 ## Slide 3: Datasets and how we merged them
 
-- Two Kaggle datasets: **15,000 lab** sessions + **973 gym** sessions = **15,973 rows**
-- Gym units converted: height **m × 100 → cm**, duration **hours × 60 → min**, Avg_BPM → Heart_Rate
+- Two Kaggle datasets: **15,000 lab** + **973 gym** sessions = **15,973 rows**
+- Converted gym height **m→cm (×100)**, duration **hours→min (×60)**, Avg_BPM→Heart_Rate
 - 8 shared columns, including a **`source`** column (lab / gym)
 - Cleaning removed **0** rows (no duplicates, nulls or impossible values)
 
@@ -44,7 +44,7 @@ All numbers are taken from `merge_report.md`, `results.md`, `ablation.md` and `c
 
 ## Slide 4: Models and evaluation setup
 
-- 4 models: Linear Regression, Decision Tree, Random Forest, XGBoost (no tuning, so the comparison is fair)
+- 4 models: Linear Regression, Decision Tree, Random Forest, XGBoost (untuned, for fairness)
 - **One** 80/20 split, stratified by `source`, reused everywhere (test set: 3,195 rows)
 - Metrics: MAE, RMSE, R² + **5-fold CV** R² on the training set
 - MAE reported **separately for lab and gym** rows
@@ -60,7 +60,7 @@ All numbers are taken from `merge_report.md`, `results.md`, `ablation.md` and `c
 - **XGBoost:** MAE 1.98 kcal, R² 0.9994
 - Random Forest: MAE 3.29 · Decision Tree: MAE 7.29
 - Linear Regression: MAE 21.18 (worst)
-- CV R² matches test R² (XGBoost: 0.9991 ± 0.0001), so the results are stable
+- XGBoost CV R² 0.9991 ± 0.0001 matches test R²: stable results
 
 **Figure:** `reports/figures/model_comparison.png`
 
@@ -83,10 +83,10 @@ All numbers are taken from `merge_report.md`, `results.md`, `ablation.md` and `c
 
 ## Slide 7: Conclusion and honest limitations
 
-- R² of 0.9994 is inflated: **82%** of the calorie variance is just the gap between datasets
-- Ablation: removing `source` barely changes the tree models (largest change 4.0%), but duration and heart rate already reveal the dataset
-- **Data gap around ~30 min**: no training data at high heart rate there; only 778 gym training rows
-- Both datasets **look** formula-generated (Duration × Heart_Rate correlates 0.975 lab / 0.969 gym with calories)
+- R² 0.9994 is inflated: **82%** of calorie variance is the dataset gap
+- Removing `source`: trees change ≤4.0%, but duration/heart rate reveal the dataset
+- **~30 min data gap** (high heart rate); only 778 gym training rows
+- Datasets **look** formula-generated: corr(Duration × Heart_Rate, Calories) = 0.975 lab, 0.969 gym
 
 **Figure:** `reports/figures/feature_importance.png` (`source` gets only 0.007 importance; `Duration_min` gets 0.971)
 

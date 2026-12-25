@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:12,000
+Faiq: Hi, I'm Faiq, and this is Haad. This is BurnSmart, a model that predicts how many calories you burn in a workout.
+
+2
+00:00:12,000 --> 00:00:30,000
+Faiq: Apps and gym machines all show a calorie number, but it's often wrong. Many ignore heart rate or body size. We use both. It's a regression task: the output is a number in kilocalories.
+
+3
+00:00:30,000 --> 00:00:56,000
+Faiq: We merged two Kaggle datasets: 15,000 short lab sessions and 973 longer gym sessions. The units differed, so we converted gym height from metres to centimetres, and duration from hours to minutes. We kept 8 shared columns, including a source column for lab or gym. That's 15,973 rows.
+
+4
+00:00:56,000 --> 00:01:16,000
+Haad: We compared four models: Linear Regression, a Decision Tree, a Random Forest and XGBoost. They all share one 80/20 split, stratified by source. We report MAE, RMSE, R², five-fold cross-validation, and the error for lab and gym rows.
+
+5
+00:01:16,000 --> 00:01:28,000
+Haad: XGBoost wins, with an average error of 1.98 kilocalories. Random Forest is next at 3.29. Linear Regression is last at 21.18.
+
+6
+00:01:28,000 --> 00:01:42,000
+Haad: Calories grow with duration times intensity times body size. That's a curve, and trees learn curves. XGBoost is off by 1.09 kilocalories on lab rows, and 15.66 on gym rows.
+
+7
+00:01:42,000 --> 00:02:00,000
+Haad: Honestly, 82% of the variance is just the gap between datasets, so R² looks inflated. Removing source barely changes the trees, because duration gives the dataset away. Few examples exist near 30 minutes, and both datasets look formula-generated.
+
+8
+00:02:00,000 --> 00:02:20,000
+Faiq: This is data_prep.py. First, we load exercise and calories and inner-join them on User_ID. All 15,000 rows match, so nothing is lost.
+
+9
+00:02:20,000 --> 00:02:42,000
+Faiq: Here's the unit conversion. Gym height is multiplied by 100 to get centimetres. Session duration is multiplied by 60 to get minutes. Avg_BPM becomes Heart_Rate, and gender is lowercased for both sources.
+
+10
+00:02:42,000 --> 00:03:00,000
+Faiq: Every row gets a source label, lab or gym. Then we drop duplicates, nulls and impossible values. In our data, that removed zero rows. The result is saved as merged.csv.
+
+11
+00:03:00,000 --> 00:03:12,000
+Haad: In train.py, we split the data once, 80/20, stratified by source, and save the test indices. Every model uses that same split.
+
+12
+00:03:12,000 --> 00:03:24,000
+Haad: Each model sits in a Pipeline. A ColumnTransformer one-hot encodes gender and source, and scales the numbers. It's fitted on training rows only, so nothing leaks.
+
+13
+00:03:24,000 --> 00:03:34,000
+Haad: These are the four models, with fixed settings and no tuning, to keep the comparison fair.
+
+14
+00:03:34,000 --> 00:03:45,000
+Haad: And here's the ablation. We rerun all four models on the same split, with source removed.
+
+15
+00:03:45,000 --> 00:04:00,000
+Haad: Here's the app. I pick a short cardio session, set 20 minutes at 100 beats per minute, and press Predict. (pause) That's the estimate in kilocalories.
+
+16
+00:04:00,000 --> 00:04:12,000
+Haad: Now a gym session: 75 minutes at 140 beats. The slider ranges change to match the gym data. (pause) A much bigger number, as expected.
+
+17
+00:04:12,000 --> 00:04:20,000
+Haad: At 28 minutes, the app warns us that few training examples exist around 30 minutes.
+
+18
+00:04:20,000 --> 00:04:30,000
+Haad: The Model comparison tab shows the full results and our conclusion. Thanks for watching!
