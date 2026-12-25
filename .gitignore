@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+archive/
+submission/
+models/*.joblib
+
+# Unlicensed lab dataset (download from Kaggle, see README "Data & licenses")
+data/raw/exercise.csv
+data/raw/calories.csv
+data/processed/merged.csv
+/gym_members_exercise_tracking.csv

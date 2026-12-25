@@ -1,0 +1,66 @@
+{
+  "model": "XGBoost",
+  "features": [
+    "Age",
+    "Gender",
+    "Height_cm",
+    "Weight_kg",
+    "Duration_min",
+    "Heart_Rate",
+    "source"
+  ],
+  "target": "Calories",
+  "test_metrics": {
+    "MAE": 1.9771,
+    "RMSE": 5.3423,
+    "R2": 0.9994,
+    "MAE_lab": 1.0875,
+    "MAE_gym": 15.6629
+  },
+  "train_ranges_by_source": {
+    "gym": {
+      "Age": {
+        "min": 18.0,
+        "max": 59.0
+      },
+      "Height_cm": {
+        "min": 150.0,
+        "max": 200.0
+      },
+      "Weight_kg": {
+        "min": 40.0,
+        "max": 129.9
+      },
+      "Duration_min": {
+        "min": 30.0,
+        "max": 120.0
+      },
+      "Heart_Rate": {
+        "min": 120.0,
+        "max": 169.0
+      }
+    },
+    "lab": {
+      "Age": {
+        "min": 20.0,
+        "max": 79.0
+      },
+      "Height_cm": {
+        "min": 126.0,
+        "max": 222.0
+      },
+      "Weight_kg": {
+        "min": 36.0,
+        "max": 132.0
+      },
+      "Duration_min": {
+        "min": 1.0,
+        "max": 30.0
+      },
+      "Heart_Rate": {
+        "min": 67.0,
+        "max": 128.0
+      }
+    }
+  }
+}
