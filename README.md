@@ -2,6 +2,7 @@
 
 **Team:** M.Faiq Abdullah (510682), M.Haad Rehman (501714)
 **Course:** CS 245 Machine Learning Lab, NUST
+**GitHub:** https://github.com/haadrehman/burnsmart-calorie-prediction
 
 ## Problem
 
